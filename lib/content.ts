@@ -10,30 +10,47 @@ export const site = {
 };
 
 export const links = [
-  { href: "#services", label: "Services" },
-  { href: "#watch", label: "Watch" },
-  { href: "#process", label: "Process" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/services", label: "Services" },
+  { href: "/work", label: "Our work" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export const services = [
   {
     title: "Networking Solutions",
+    slug: "networking",
+    summary: "A network that is planned properly, neatly cabled and easy to maintain.",
+    intro: "We design, install and configure wired and wireless networks for homes, offices and businesses.",
+    audience: ["Offices setting up or moving", "Homes with weak Wi-Fi spots", "Businesses whose network keeps dropping"],
     media: "service-networking",
     items: ["Network design & planning", "Structured cabling", "Switch & router setup", "Wi-Fi & access point installation", "Network configuration", "LAN/WAN setup", "Troubleshooting & support"],
   },
   {
     title: "CCTV Installation",
+    slug: "cctv",
+    summary: "See what is happening at your property, on site or from your phone.",
+    intro: "We choose camera positions with you, install the cameras and recorder, and set up viewing on mobile and PC.",
+    audience: ["Shops and offices", "Homes and compounds", "Sites with an old system that needs an upgrade"],
     media: "service-cctv",
     items: ["IP camera installation", "NVR/DVR setup", "Remote viewing (mobile & PC)", "Camera placement & coverage", "Video management system (VMS)", "Existing system upgrade", "Maintenance & support"],
   },
   {
     title: "Access Control",
+    slug: "access-control",
+    summary: "Decide who can enter, and keep a record of attendance.",
+    intro: "We install card, PIN and fingerprint systems with magnetic locks or electric strikes, and can link them to your CCTV.",
+    audience: ["Offices with restricted rooms", "Businesses tracking staff attendance", "Buildings that want to stop relying on keys"],
     media: "service-access-control",
     items: ["Biometric time attendance", "Door access control systems", "Magnetic lock & electric strike", "Card / PIN / fingerprint systems", "Integration with CCTV", "User management", "Maintenance & support"],
   },
   {
     title: "Software Design",
+    slug: "software-design",
+    summary: "Websites, online stores and system upgrades, with support after launch.",
+    intro: "We design and develop websites and e-commerce sites, upgrade existing software and keep it maintained.",
+    audience: ["Businesses without a website", "Shops that want to sell online", "Teams with software that needs updating"],
     media: "service-software-design",
     items: ["Software system upgrade", "Development and design", "Maintenance & continuous support", "Website design", "E-commerce design"],
   },
@@ -61,6 +78,12 @@ export const faqs = [
   { q: "Can door access work together with CCTV?", a: "Yes. We integrate access control with your cameras." },
 ];
 
-// Real client projects only. The section stays hidden while this list is empty.
+// Real client projects only (shown on the Our work page). While this list is empty, the page shows labelled illustrations.
 // Put the photo in public/images/projects/ and add: { title, place, image: "/images/projects/name.jpg" }
 export const projects: { title: string; place: string; image: string }[] = [];
+
+export const values = [
+  { title: "Innovate", text: "We pick the right tool for your problem, not the most expensive one." },
+  { title: "Secure", text: "We plan cameras, doors and networks to reduce gaps." },
+  { title: "Connect", text: "Your devices, people and systems should work together." },
+];

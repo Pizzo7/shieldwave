@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/lib/content";
 import LoopVideo from "./LoopVideo";
 import Reveal from "./Reveal";
@@ -14,7 +15,7 @@ export default function Hero() {
             <p>We design, install and configure reliable security and networking solutions to keep your home, office and business safe and connected.</p>
           </Reveal>
           <Reveal delay={0.3} className="ctas">
-            <a className="btn" href="#contact">Request a quote</a>
+            <Link className="btn" href="/contact">Request a quote</Link>
             <a className="btn ghost" href={site.phones[0].href}>Call us today</a>
           </Reveal>
         </div>

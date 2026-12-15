@@ -1,11 +1,15 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { links } from "@/lib/content";
 
 export default function Navbar() {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
+  const path = usePathname();
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 40);
@@ -17,16 +21,19 @@ export default function Navbar() {
   return (
     <nav className={`nav ${solid || open ? "solid" : ""}`}>
       <div className="wrap">
-        <a className="brand" href="#top">
-          <img src="/images/logo-mark.png" alt="" />
+        <Link className="brand" href="/">
+          <Image src="/images/logo-mark.png" alt="" width={185} height={136} loading="eager" style={{ height: "auto" }} />
           Shieldwave
-        </a>
+        </Link>
         <button className="menu" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>☰</button>
         <div className={`links ${open ? "open" : ""}`} onClick={() => setOpen(false)}>
-          {links.map((l) => (
-            <a key={l.href} href={l.href}>{l.label}</a>
-          ))}
-          <a className="btn" href="#contact">Get a free quote</a>
+          {links.map((l) => {
+            const active = l.href === "/" ? path === "/" : path.startsWith(l.href);
+            return (
+              <Link key={l.href} href={l.href} className={active ? "active" : ""} aria-current={active ? "page" : undefined}>{l.label}</Link>
+            );
+          })}
+          <Link className="btn" href="/contact">Get a free quote</Link>
         </div>
       </div>
     </nav>

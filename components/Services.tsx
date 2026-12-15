@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { services } from "@/lib/content";
 import LoopVideo from "./LoopVideo";
 import Reveal from "./Reveal";
@@ -17,6 +18,7 @@ export default function Services() {
                 <ul className="ticks">
                   {s.items.map((item) => <li key={item}>{item}</li>)}
                 </ul>
+                <Link className="more" href={`/services/${s.slug}`}>Learn more →</Link>
               </div>
             </Reveal>
           ))}

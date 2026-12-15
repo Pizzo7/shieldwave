@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { faqs, problems, projects, steps, strengths } from "@/lib/content";
 import Reveal from "./Reveal";
 import SectionHead from "./SectionHead";
@@ -40,9 +41,9 @@ export function Projects() {
       <div className="wrap">
         <SectionHead tag="OUR WORK" title="Recent installations" />
         <div className="grid">
-          {projects.map((p) => (
+          {projects.map((p, i) => (
             <Reveal key={p.title} className="card">
-              <img src={p.image} alt={p.title} />
+              <Image src={p.image} alt={p.title} width={1200} height={900} sizes="(max-width: 1200px) 100vw, 1140px" loading={i < 3 ? "eager" : "lazy"} style={{ height: "auto" }} />
               <div className="card-body">
                 <h3>{p.title}</h3>
                 <p>{p.place}</p>
