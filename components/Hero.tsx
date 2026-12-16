@@ -1,24 +1,28 @@
 import Link from "next/link";
-import { site } from "@/lib/content";
-import LoopVideo from "./LoopVideo";
-import Reveal from "./Reveal";
+import DeviceShowcase from "./DeviceShowcase";
+import { whatsappHref } from "@/lib/assistant";
 
+/** Home page hero. The text fades up on load with CSS, so it shows before JavaScript loads. */
 export default function Hero() {
   return (
-    <header id="top" className="hero">
-      <LoopVideo name="hero-loop" className="hero-video" />
-      <div className="wrap">
-        <div className="hero-copy">
-          <Reveal><span className="pill">INNOVATE • SECURE • CONNECT</span></Reveal>
-          <Reveal delay={0.1}><h1>Networking, <em>CCTV &amp; Access Control</em> installation</h1></Reveal>
-          <Reveal delay={0.2}>
-            <p>We design, install and configure reliable security and networking solutions to keep your home, office and business safe and connected.</p>
-          </Reveal>
-          <Reveal delay={0.3} className="ctas">
+    <header id="top" className="hero2">
+      <div className="wrap hero2-grid">
+        <div>
+          <span className="eyebrow fade-up">INNOVATE • SECURE • CONNECT</span>
+          <h1 className="fade-up" style={{ ["--d" as string]: "80ms" }}>
+            <span>Networking,</span>
+            <span>CCTV &amp; Access</span>
+            <span className="accent">Control, installed.</span>
+          </h1>
+          <p className="fade-up" style={{ ["--d" as string]: "160ms" }}>
+            We design, install and configure reliable security and networking solutions to keep your home, office and business safe and connected.
+          </p>
+          <div className="ctas fade-up" style={{ ["--d" as string]: "240ms" }}>
             <Link className="btn" href="/contact">Request a quote</Link>
-            <a className="btn ghost" href={site.phones[0].href}>Call us today</a>
-          </Reveal>
+            <a className="btn outline" href={whatsappHref("Hello Shieldwave Technologies, I would like to ask about your networking, CCTV and access control services.")} target="_blank" rel="noopener noreferrer">Chat on WhatsApp<span className="sr"> (opens in a new tab)</span></a>
+          </div>
         </div>
+        <DeviceShowcase />
       </div>
     </header>
   );

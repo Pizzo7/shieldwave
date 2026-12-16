@@ -2,11 +2,14 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
-export default function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
+/** Slides an element in once when it scrolls into view. `from` picks the side it comes from. */
+export default function Reveal({ children, delay = 0, from = "up", className = "" }: { children: ReactNode; delay?: number; from?: "up" | "left" | "right"; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -14,14 +17,14 @@ export default function Reveal({ children, delay = 0, className = "" }: { childr
           observer.disconnect();
         }
       },
-      { threshold: 0.12 },
+      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" },
     );
-    if (ref.current) observer.observe(ref.current);
+    observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <div ref={ref} className={`reveal ${visible ? "vis" : ""} ${className}`} style={{ "--d": `${delay}s` } as CSSProperties}>
+    <div ref={ref} data-from={from} className={`reveal ${visible ? "vis" : ""} ${className}`} style={{ "--d": `${delay}s` } as CSSProperties}>
       {children}
     </div>
   );

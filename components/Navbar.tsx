@@ -2,40 +2,88 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { links } from "@/lib/content";
+import { links, services } from "@/lib/content";
+import { whatsappHref } from "@/lib/assistant";
+
+const WA = whatsappHref("Hello Shieldwave Technologies, I would like to get a free quote for your networking, CCTV and access control services.");
 
 export default function Navbar() {
-  const [solid, setSolid] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const path = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
-    <nav className={`nav ${solid || open ? "solid" : ""}`}>
-      <div className="wrap">
-        <Link className="brand" href="/">
-          <Image src="/images/logo-mark.png" alt="" width={185} height={136} loading="eager" style={{ height: "auto" }} />
-          Shieldwave
+    <header className={`nav ${scrolled ? "scrolled" : ""} ${open ? "open" : ""}`}>
+      <div className="nav-bar">
+        <Link className="brand" href="/" aria-label="Shieldwave Technologies home">
+          <span className="brand-logo"><Image src="/images/logo-mark.png" alt="" width={185} height={136} loading="eager" style={{ width: 30, height: "auto" }} /></span>
+          <span className="brand-text">
+            <strong>Shieldwave</strong>
+          </span>
         </Link>
-        <button className="menu" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>☰</button>
-        <div className={`links ${open ? "open" : ""}`} onClick={() => setOpen(false)}>
+
+        <span className="nav-div" aria-hidden="true" />
+
+        <nav className="nav-links" id="main-menu" aria-label="Main">
           {links.map((l) => {
             const active = l.href === "/" ? path === "/" : path.startsWith(l.href);
+            if (l.href === "/services") {
+              return (
+                <div key={l.href} className="has-menu">
+                  <button type="button" aria-haspopup="true" className={active ? "active" : ""} onClick={() => router.push("/services")}>
+                    {l.label}
+                    <svg className="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                  </button>
+                  <div className="drop">
+                    <Link className="menu-sub" href="/services" onClick={() => setOpen(false)}>Services</Link>
+                    {services.map((s) => (
+                      <Link key={s.slug} href={`/services/${s.slug}`} onClick={() => setOpen(false)}>
+                        {s.title}
+                        <small>{s.summary}</small>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              );
+            }
             return (
-              <Link key={l.href} href={l.href} className={active ? "active" : ""} aria-current={active ? "page" : undefined}>{l.label}</Link>
+              <Link key={l.href} href={l.href} className={active ? "active" : ""} aria-current={active ? "page" : undefined} onClick={() => setOpen(false)}>
+                {l.label}
+              </Link>
             );
           })}
-          <Link className="btn" href="/contact">Get a free quote</Link>
-        </div>
+          <a className="menu-cta" href={WA} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Let&apos;s talk</a>
+        </nav>
+
+        <a className="nav-cta" href={WA} target="_blank" rel="noopener noreferrer">
+          <span>Let&apos;s talk</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </a>
+
+        <button className="burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="main-menu" onClick={() => setOpen(!open)}>
+          <i /><i /><i />
+        </button>
       </div>
-    </nav>
+    </header>
   );
 }
