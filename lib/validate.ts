@@ -1,4 +1,5 @@
 import { services } from "./content";
+import { isDisposableEmail } from "./disposable-domains";
 
 export const FIELD_MAX = { name: 60, email: 120, phone: 20, message: 1000 };
 export const SERVICE_OPTIONS = [...services.map((s) => s.title), "Other"];
@@ -20,6 +21,7 @@ export function validate(v: ContactValues): ContactErrors {
   else if (phone.length > FIELD_MAX.phone || phone.replace(/\D/g, "").length < 7) e.phone = "Please enter a valid phone number";
   if (!email) e.email = "Please enter your email so we can reply";
   else if (email.length > FIELD_MAX.email || !EMAIL.test(email)) e.email = "Please enter a valid email, like name@gmail.com";
+  else if (isDisposableEmail(email)) e.email = "Please use an email address you check, not a temporary one";
   if (!SERVICE_OPTIONS.includes(v.service)) e.service = "Please choose the service you need";
   if (!message) e.message = "Please write a short message";
   else if (message.length < 10) e.message = "Message needs at least 10 characters";

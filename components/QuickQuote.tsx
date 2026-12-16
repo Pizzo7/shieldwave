@@ -1,11 +1,15 @@
 "use client";
 
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { services, site } from "@/lib/content";
+import { sendContact } from "@/lib/send-contact";
 import { showToast } from "@/lib/toast";
 import { FIELD_MAX, SERVICE_OPTIONS, validate, type ContactErrors, type ContactValues } from "@/lib/validate";
 import Icon from "./Icon";
 import Reveal from "./Reveal";
+
+/** The current time. Only used in event handlers and effects, to time how long the form took. */
+const clock = () => Date.now();
 
 const EMPTY: ContactValues = { name: "", phone: "", email: "", service: services[0].title, message: "" };
 
@@ -21,6 +25,10 @@ export default function QuickQuote() {
   const [v, setV] = useState<ContactValues>(EMPTY);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [sending, setSending] = useState(false);
+  const startedAt = useRef(0);
+  useEffect(() => {
+    startedAt.current = clock();
+  }, []);
   const set = (k: keyof ContactValues, val: string) => setV((p) => ({ ...p, [k]: val.slice(0, k === "message" ? FIELD_MAX.message : 200) }));
   const check = (k: keyof ContactValues) => setErrors((p) => ({ ...p, [k]: validate(v)[k] }));
 
@@ -35,21 +43,25 @@ export default function QuickQuote() {
       return;
     }
     setSending(true);
-    try {
-      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...v, company: honey.current?.value ?? "" }) });
-      if (res.ok) {
-        showToast({ kind: "success", title: "Request sent", text: "Thank you. We will reply with a quote soon." });
-        setV(EMPTY);
-        setErrors({});
-      } else if (res.status === 429) {
-        showToast({ kind: "error", title: "Too many messages", text: "Please wait a few minutes, or message us on WhatsApp.", action: { label: "Open WhatsApp", href: waLink(v) } });
-      } else {
-        showToast({ kind: "error", title: "Email is not available right now", text: "You can send the same request on WhatsApp instead.", action: { label: "Send on WhatsApp", href: waLink(v) } });
-      }
-    } catch {
-      showToast({ kind: "error", title: "No connection", text: "Check your internet, or send the request on WhatsApp.", action: { label: "Send on WhatsApp", href: waLink(v) } });
-    } finally {
-      setSending(false);
+    const result = await sendContact(v, honey.current?.value ?? "", clock() - startedAt.current);
+    setSending(false);
+    if (result.status === "ok") {
+      showToast({
+        kind: "success",
+        title: "Message sent",
+        text: result.confirm
+          ? "Thank you. We sent a confirmation email to the address you entered, and we will reply by email. If you do not see it in a few minutes, check your spam folder."
+          : "Thank you. We will reply to your email soon.",
+      });
+      setV(EMPTY);
+      setErrors({});
+      startedAt.current = clock();
+    } else if (result.status === "fields") {
+      setErrors(result.errors);
+      const bad = (["name", "phone", "email", "service", "message"] as const).find((k) => result.errors[k]);
+      if (bad) document.getElementById(`${id}-${bad}`)?.focus();
+    } else {
+      showToast({ kind: "error", title: "Message not sent", text: `${result.message} You can also send the same message on WhatsApp.`, action: { label: "Send on WhatsApp", href: waLink(v) } });
     }
   }
 
