@@ -40,9 +40,9 @@ export async function POST(req: Request) {
     body: JSON.stringify({
       from: process.env.CONTACT_FROM ?? `${site.name} <onboarding@resend.dev>`,
       to: [to],
-      reply_to: v.email.trim() || undefined,
+      reply_to: v.email.trim(),
       subject: `New enquiry: ${v.service}`,
-      html: `<h2>New website enquiry</h2><p><b>Name:</b> ${esc(v.name)}<br><b>Phone:</b> ${esc(v.phone)}<br><b>Email:</b> ${esc(v.email) || "not given"}<br><b>Service:</b> ${esc(v.service)}</p><p style="white-space:pre-wrap">${esc(v.message)}</p>`,
+      html: `<h2>New website enquiry</h2><p><b>Name:</b> ${esc(v.name) || "not given"}<br><b>Phone:</b> ${esc(v.phone)}<br><b>Email:</b> ${esc(v.email)}<br><b>Service:</b> ${esc(v.service)}</p><p style="white-space:pre-wrap">${esc(v.message)}</p>`,
     }),
   });
   if (!res.ok) return NextResponse.json({ error: "Could not send" }, { status: 502 });

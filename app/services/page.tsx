@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CallToAction from "@/components/CallToAction";
+import Icon from "@/components/Icon";
 import LoopVideo from "@/components/LoopVideo";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
@@ -17,16 +18,24 @@ export default function ServicesPage() {
       <main>
         <section>
           <div className="wrap">
-            {services.map((s, i) => (
-              <div key={s.slug} className={`split ${i % 2 ? "flip" : ""}`}>
-                <Reveal from={i % 2 ? "right" : "left"} className="media"><LoopVideo name={s.media} /></Reveal>
-                <Reveal from={i % 2 ? "left" : "right"} delay={0.12}>
-                  <h2>{s.title}</h2>
-                  <p>{s.intro}</p>
-                  <Link className="btn" href={`/services/${s.slug}`}>See details</Link>
+            <div className="grid cards svc-grid">
+              {services.map((s, i) => (
+                <Reveal key={s.slug} delay={(i % 2) * 0.1} from={i % 2 ? "right" : "left"}>
+                  <TiltCard className="card">
+                    <div className="card-media"><LoopVideo name={s.media} /><span className="svc-num">0{i + 1}</span></div>
+                    <div className="card-body">
+                      <h2 className="z2">{s.title}</h2>
+                      <p className="z1">{s.summary}</p>
+                      <ul className="chips z1">
+                        {s.items.slice(0, 4).map((item) => <li key={item}>{item}</li>)}
+                        {s.items.length > 4 && <li className="chip-more">+{s.items.length - 4} more</li>}
+                      </ul>
+                      <Link className="btn" href={`/services/${s.slug}`}>See details <Icon name="arrow" size={16} /></Link>
+                    </div>
+                  </TiltCard>
                 </Reveal>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </section>
         <section className="soft">

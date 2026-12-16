@@ -54,7 +54,7 @@ export default function Contact() {
 
   function whatsapp() {
     const found = validate(v);
-    const needed = { name: found.name, phone: found.phone, message: found.message };
+    const needed = { phone: found.phone, message: found.message };
     setErrors(found);
     if (Object.values(needed).some(Boolean)) return;
     window.open(waLink(v), "_blank", "noopener");
@@ -91,10 +91,10 @@ export default function Contact() {
         <Reveal from="right" delay={0.12} className="auto">
           <form onSubmit={send} noValidate>
             <div className="frow">
-              <div><label htmlFor={`${id}-name`}>Your name <i>*</i></label><input {...field("name")} autoComplete="name" maxLength={FIELD_MAX.name} placeholder="Full name" />{err("name")}</div>
+              <div><label htmlFor={`${id}-name`}>Full name <small>(optional)</small></label><input {...field("name")} autoComplete="name" maxLength={FIELD_MAX.name} placeholder="Your full name" />{err("name")}</div>
               <div><label htmlFor={`${id}-phone`}>Phone <i>*</i></label><input {...field("phone")} type="tel" autoComplete="tel" maxLength={FIELD_MAX.phone} placeholder="+233 ..." />{err("phone")}</div>
             </div>
-            <div><label htmlFor={`${id}-email`}>Email <small>(optional)</small></label><input {...field("email")} type="email" autoComplete="email" maxLength={FIELD_MAX.email} placeholder="name@gmail.com" />{err("email")}</div>
+            <div><label htmlFor={`${id}-email`}>Email <i>*</i></label><input {...field("email")} type="email" autoComplete="email" maxLength={FIELD_MAX.email} placeholder="name@gmail.com" />{err("email")}</div>
             <div><label htmlFor={`${id}-service`}>Service <i>*</i></label>
               <select {...field("service")}>{SERVICE_OPTIONS.map((s) => <option key={s}>{s}</option>)}</select>{err("service")}</div>
             <div className="fcount"><label htmlFor={`${id}-message`}>What do you need? <i>*</i></label>

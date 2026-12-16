@@ -29,7 +29,7 @@ export default function QuickQuote() {
     if (sending) return;
     const found = validate(v);
     setErrors(found);
-    const first = (["name", "phone", "service", "message"] as const).find((k) => found[k]);
+    const first = (["phone", "email", "service", "message"] as const).find((k) => found[k]);
     if (first) {
       document.getElementById(`${id}-${first}`)?.focus();
       return;
@@ -75,11 +75,14 @@ export default function QuickQuote() {
           <Reveal from="right" delay={0.1} className="auto">
             <form onSubmit={send} noValidate>
               <div className="frow">
-                <div><label htmlFor={`${id}-name`}>Your name <i>*</i></label><input {...field("name")} autoComplete="name" maxLength={FIELD_MAX.name} placeholder="Full name" />{err("name")}</div>
+                <div><label htmlFor={`${id}-name`}>Full name <small>(optional)</small></label><input {...field("name")} autoComplete="name" maxLength={FIELD_MAX.name} placeholder="Your full name" />{err("name")}</div>
                 <div><label htmlFor={`${id}-phone`}>Phone <i>*</i></label><input {...field("phone")} type="tel" autoComplete="tel" maxLength={FIELD_MAX.phone} placeholder="+233 ..." />{err("phone")}</div>
               </div>
-              <div><label htmlFor={`${id}-service`}>Service <i>*</i></label>
-                <select {...field("service")}>{SERVICE_OPTIONS.map((s) => <option key={s}>{s}</option>)}</select>{err("service")}</div>
+              <div className="frow">
+                <div><label htmlFor={`${id}-email`}>Email <i>*</i></label><input {...field("email")} type="email" autoComplete="email" maxLength={FIELD_MAX.email} placeholder="name@gmail.com" />{err("email")}</div>
+                <div><label htmlFor={`${id}-service`}>Service <i>*</i></label>
+                  <select {...field("service")}>{SERVICE_OPTIONS.map((s) => <option key={s}>{s}</option>)}</select>{err("service")}</div>
+              </div>
               <div><label htmlFor={`${id}-message`}>What do you need? <i>*</i></label>
                 <textarea {...field("message")} rows={3} maxLength={FIELD_MAX.message} placeholder="For example: 8 cameras for a shop in Tema" />{err("message")}</div>
               <div className="hp" aria-hidden="true"><label>Company<input ref={honey} name="company" tabIndex={-1} autoComplete="off" /></label></div>

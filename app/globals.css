@@ -497,3 +497,74 @@ section{padding:32px 0}
 .quote-card form{box-shadow:0 24px 50px -24px #000a}
 .quote-card .btn svg{margin-right:8px;vertical-align:-3px}
 @media(max-width:900px){.quote-card{grid-template-columns:1fr;gap:24px;padding:28px 18px}}
+
+/* Quick quote form: tighter spacing, readable error text (the card's paragraph style was leaking in) */
+.quote-card form{gap:10px;padding:24px}
+.quote-card form .frow{gap:10px}
+.quote-card form p.ferr{margin:0;color:#b91c1c;font-size:13px;line-height:1.3}
+.quote-card form p.ferr:not(:empty){margin-top:4px}
+.quote-card form label{margin-bottom:5px;font-size:13.5px}
+.quote-card form input,.quote-card form select{height:46px}
+.quote-card form textarea{min-height:84px}
+.quote-card form .btn{margin-top:4px}
+.quote-card form input:focus,.quote-card form select:focus,.quote-card form textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px #1274cf26}
+.quote-card form [aria-invalid="true"]{border-color:#dc2626;background:#fff8f8}
+.quote-card form select{background:#fff}
+
+/* Footer social links: round icon chip before the label */
+.site-footer a.soc{display:flex;align-items:center;gap:10px}
+.soc-ic{box-sizing:content-box;flex:none;padding:7px;border-radius:50%;background:#ffffff14;color:#fff;transition:background .25s,color .25s,transform .25s}
+.site-footer a.soc:hover .soc-ic{background:var(--blue);transform:scale(1.08)}
+
+/* Social icons in their brand colours (white logo on a coloured round chip) */
+.soc-ic{color:#fff}
+.soc-ic.soc-linkedin{background:#0a66c2}
+.soc-ic.soc-whatsapp{background:#25d366}
+.soc-ic.soc-instagram{background:radial-gradient(circle at 30% 107%,#fdf497 0,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.site-footer a.soc:hover .soc-ic{background:revert-layer}
+.site-footer a.soc:hover .soc-ic.soc-linkedin{background:#0a66c2}
+.site-footer a.soc:hover .soc-ic.soc-whatsapp{background:#25d366}
+.site-footer a.soc:hover .soc-ic.soc-instagram{background:radial-gradient(circle at 30% 107%,#fdf497 0,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.site-footer a.soc:hover{color:#fff}
+
+/* Services page: 2 x 2 cards instead of long zig-zag rows */
+.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:800px){.svc-grid{grid-template-columns:1fr}}
+.svc-grid .card{border-top:0;border-radius:22px;background:#fff;box-shadow:0 22px 50px -28px #0b1b3f55;border:1px solid #e3ecf6}
+.svc-grid .card-media{position:relative}
+.svc-grid .card-media video,.svc-grid .card-media img{aspect-ratio:4/3}
+.svc-num{position:absolute;top:14px;left:14px;padding:5px 12px;border-radius:30px;background:#ffffffee;color:var(--navy);font:600 13px var(--font-poppins),sans-serif;letter-spacing:.5px}
+.svc-grid .card-body{padding:24px 26px 26px;gap:0}
+.svc-grid h2{font-size:24px;margin:0 0 8px}
+.svc-grid .card-body>p{color:var(--muted);margin:0 0 16px;line-height:1.6}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0}
+.chips li{padding:6px 12px;border-radius:30px;background:#eef5fc;color:var(--navy);font-size:13px;font-weight:500}
+.chips li.chip-more{background:transparent;border:1px dashed #9db8d6;color:var(--blue)}
+.svc-grid .card .btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding-top:11px;padding-bottom:11px}
+
+/* Desktop services menu: stays closed after a choice, until the pointer leaves or the button is focused again */
+@media(min-width:1024px){
+ .has-menu.shut .drop,.has-menu.shut:hover .drop,.has-menu.shut:focus-within .drop{opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,8px)}
+ .has-menu.shut:hover .chev,.has-menu.shut:focus-within .chev{transform:none}
+}
+
+/* Mobile touch targets: footer links and small labels */
+@media(max-width:900px){
+ .site-footer .wrap:first-child a{display:flex;align-items:center;min-height:40px}
+ .site-footer .copy-links a{min-height:40px;display:inline-flex!important;align-items:center}
+ .site-footer .wrap:first-child h3{margin-bottom:4px}
+ form label small{font-size:12px}
+}
+
+/* Mobile: chat suggestion chips wrap instead of hiding off the side; menu scrolls on short screens */
+@media(max-width:700px){
+ .quick{flex-wrap:wrap;overflow-x:hidden;overflow-y:auto;max-height:132px}
+}
+@media(max-width:1023px){
+ .nav-links{max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain}
+}
+@media(max-width:1023px){body:has(.nav.open) .fab-col{opacity:0;pointer-events:none}}
+
+/* Header stays visible on the dark inner-page heroes: a brighter blue bar with a light edge and a soft glow */
+.nav-bar{background:linear-gradient(135deg,#0c4391,#093370 70%,#082d66);border-color:#ffffff47;box-shadow:inset 0 1px 0 #ffffff2e,0 12px 30px -10px #010f2ecc,0 0 0 4px #ffffff0f}
+.nav.scrolled .nav-bar{box-shadow:inset 0 1px 0 #ffffff2e,0 14px 34px -10px #010f2ee6,0 0 0 4px #ffffff0f}

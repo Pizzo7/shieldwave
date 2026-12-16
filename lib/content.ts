@@ -122,15 +122,15 @@ export const moreServices = [
 
 
 
-// Work gallery. These are free stock photos from Unsplash (https://unsplash.com/license), shown for illustration.
-// To use a real project photo, put it in public/images/work/ and change the "image" path of the matching item.
+// Work gallery. Free stock photos from Unsplash (https://unsplash.com/license), saved in public/images/work/, shown for illustration.
+// To use a real project photo, replace the file with the same name, or change the "image" path of the matching item.
 export const workCategories = ["All", "Networking", "CCTV", "Access control", "Software"] as const;
 export const showcase = [
-  { title: "Structured cabling and server rack", category: "Networking", place: "", image: "https://images.unsplash.com/photo-1698668975271-2ba9a323be6b?auto=format&fit=crop&w=1600&h=1000&q=80", text: "Neat Cat6 and fibre cabling, labelled and tested." },
-  { title: "Dome and bullet camera installation", category: "CCTV", place: "", image: "https://images.unsplash.com/photo-1528312635006-8ea0bc49ec63?auto=format&fit=crop&w=1600&h=1000&q=80", text: "Cameras placed for clear coverage, with night vision." },
-  { title: "Fingerprint and keypad access", category: "Access control", place: "", image: "https://images.unsplash.com/photo-1585079374502-415f8516dcc3?auto=format&fit=crop&w=1600&h=1000&q=80", text: "Control who enters, and see who came in and when." },
-  { title: "Office Wi-Fi coverage", category: "Networking", place: "", image: "https://images.unsplash.com/photo-1733810763720-4c83af0668ea?auto=format&fit=crop&w=1600&h=1000&q=80", text: "Access points placed so every room has a strong signal." },
-  { title: "Multi-camera monitoring", category: "CCTV", place: "", image: "https://images.unsplash.com/photo-1708807472445-d33589e6b090?auto=format&fit=crop&w=1600&h=1000&q=80", text: "Watch every camera on one screen, on site or from your phone." },
-  { title: "Business website and online store", category: "Software", place: "", image: "https://images.unsplash.com/photo-1542744095-291d1f67b221?auto=format&fit=crop&w=1600&h=1000&q=80", text: "A fast website that brings you customers and orders." },
-  { title: "Office network design", category: "Networking", place: "", image: "https://images.unsplash.com/photo-1691435828932-911a7801adfb?auto=format&fit=crop&w=1600&h=1000&q=80", text: "One switch, one plan: PCs, phones, printers, cameras and servers." },
+  { title: "Structured cabling and server rack", category: "Networking", place: "", image: "/images/work/network-rack-cabling.jpg", text: "Neat Cat6 and fibre cabling, labelled and tested." },
+  { title: "Dome and bullet camera installation", category: "CCTV", place: "", image: "/images/work/cctv-camera-installation.jpg", text: "Cameras placed for clear coverage, with night vision." },
+  { title: "Fingerprint and keypad access", category: "Access control", place: "", image: "/images/work/access-control-fingerprint.jpg", text: "Control who enters, and see who came in and when." },
+  { title: "Office Wi-Fi coverage", category: "Networking", place: "", image: "/images/work/office-wifi-coverage.jpg", text: "Access points placed so every room has a strong signal." },
+  { title: "Multi-camera monitoring", category: "CCTV", place: "", image: "/images/work/cctv-monitoring-wall.jpg", text: "Watch every camera on one screen, on site or from your phone." },
+  { title: "Business website and online store", category: "Software", place: "", image: "/images/work/business-website.jpg", text: "A fast website that brings you customers and orders." },
+  { title: "Office network design", category: "Networking", place: "", image: "/images/work/office-network-design.jpg", text: "One switch, one plan: PCs, phones, printers, cameras and servers." },
 ];

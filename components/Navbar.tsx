@@ -12,6 +12,7 @@ const WA = whatsappHref("Hello Shieldwave Technologies, I would like to get a fr
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [dropShut, setDropShut] = useState(false); // hides the services menu right after a choice, until the pointer leaves
   const path = usePathname();
   const router = useRouter();
 
@@ -32,6 +33,12 @@ export default function Navbar() {
     };
   }, [open]);
 
+  function closeDrop() {
+    setOpen(false);
+    setDropShut(true);
+    (document.activeElement as HTMLElement | null)?.blur();
+  }
+
   return (
     <header className={`nav ${scrolled ? "scrolled" : ""} ${open ? "open" : ""}`}>
       <div className="nav-bar">
@@ -49,15 +56,15 @@ export default function Navbar() {
             const active = l.href === "/" ? path === "/" : path.startsWith(l.href);
             if (l.href === "/services") {
               return (
-                <div key={l.href} className="has-menu">
-                  <button type="button" aria-haspopup="true" className={active ? "active" : ""} onClick={() => router.push("/services")}>
+                <div key={l.href} className={`has-menu ${dropShut ? "shut" : ""}`} onMouseLeave={() => setDropShut(false)}>
+                  <button type="button" aria-haspopup="true" className={active ? "active" : ""} onFocus={() => setDropShut(false)} onClick={() => { setDropShut(true); (document.activeElement as HTMLElement | null)?.blur(); router.push("/services"); }}>
                     {l.label}
                     <svg className="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
                   </button>
                   <div className="drop">
-                    <Link className="menu-sub" href="/services" onClick={() => setOpen(false)}>Services</Link>
+                    <Link className="menu-sub" href="/services" onClick={closeDrop}>Services</Link>
                     {services.map((s) => (
-                      <Link key={s.slug} href={`/services/${s.slug}`} onClick={() => setOpen(false)}>
+                      <Link key={s.slug} href={`/services/${s.slug}`} onClick={closeDrop}>
                         {s.title}
                         <small>{s.summary}</small>
                       </Link>
