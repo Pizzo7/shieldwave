@@ -7,7 +7,7 @@ export const site = {
   instagram: "https://www.instagram.com/shieldwave_tech/",
   phones: [
     { label: "+233 59 909 0958", href: "tel:+233599090958" },
-    { label: "+233 54 182 2706", href: "tel:+233541822706" },
+    { label: "+233 50 809 8350", href: "tel:+233508098350" },
   ],
 };
 
